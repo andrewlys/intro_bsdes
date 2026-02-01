@@ -1,0 +1,91 @@
+\frenchspacing
+\documentclass{amsart}
+\usepackage{amssymb}
+\usepackage{fancyhdr}
+\usepackage{bbm}
+\usepackage{enumerate}
+\usepackage{graphicx}
+\usepackage{tikz}
+\pagestyle{fancy}
+\allowdisplaybreaks
+
+
+%% your macros -->
+\newcommand{\nn}{\mathbb N}    %% naturals
+\newcommand{\zz}{\mathbb Z}    %%integers
+\newcommand{\rr}{\mathbb R}    %% real numbers
+\newcommand{\cc}{\mathbb C}    %% complex numbers
+\newcommand{\ff}{\mathbb F}
+\newcommand{\qq}{\mathbb Q}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\limn}{\lim_{n \to \infty}} %%lim n to infty shorthand
+\newcommand{\va}{\mathbf{a}}
+\newcommand{\vb}{\mathbf{b}}
+\newcommand{\vc}{\mathbf{c}}
+\newcommand{\vx}{\mathbf{x}}
+\newcommand{\vy}{\mathbf{y}}
+\newcommand{\vv}{\mathbf{v}}
+\newcommand{\vw}{\mathbf{w}}
+\newcommand{\vu}{\mathbf{u}}
+\DeclareMathOperator{\ee}{\mathbb E}
+\DeclareMathOperator{\Var}{Var}  %% variance
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Cov}{Cov}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{exercise}{Exercise}[section]
+
+
+\begin{document}
+\title{Backwards SDEs}
+\author{Andrew Lys}
+\email{alys@ncsu.edu}
+
+\date{}
+
+\dedicatory{}
+\begin{abstract}
+BSDEs    
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\section{Martingale Representation Theorem}
+An example of a simple BSDE is in the form of the martingale representation theorem. The technique for solving it is very similar to how we solve backwards PDEs. 
+\begin{theorem}
+    Let $\xi$ be a $\cF_T^B$-measurable random variable with finite second moment. Then there exists a unique adapted process $\sigma \in L^2(\ff^B, \rr^d)$ such that 
+    \begin{equation}
+        \xi = \ee \xi + \int_0^T \sigma_t \cdot \mathrm{d}B_t
+    \end{equation}
+\end{theorem}
+This is exactly a backwards SDE. The proof will follow in 5 parts, of which we will only prove the first step, since the rest are basic approximations. 
+\begin{proof}
+    \begin{enumerate}[i)]
+        \item Suppose $\xi = g(B_T)$ for $g \in C^2_b$.
+        \item Suppose $g$ is borel measurable and bounded and that $\xi = g(B_T)$.
+        \item Suppose $g$ is borel measurable and bounded and there exist $0 \le t_1 < \ldots < t_n \le T$ such that $\xi = g(B_{t_1}, \ldots, B_{t_n})$.
+        \item Suppose $\xi$ is essentially bounded and $\cF_T^B$-measurable.
+        \item Suppose $\xi$ is $\cF_T^B$-measurable with finite second moment.
+    \end{enumerate}
+    We will prove part (i). Recall the semigroup operator corresponding to Brownian motion defined by
+    \begin{equation}
+        (S_t f)(x) = \ee_x f(B_t)
+    \end{equation}
+    We are looking for a process $M_t$ such that $M_T = \xi$ and $\mathrm{d}\,M_t = \sigma_t \mathrm{d}\,B_t$. 
+\end{proof}
+
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+
+\end{document}

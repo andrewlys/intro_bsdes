@@ -1,0 +1,160 @@
+\frenchspacing
+\documentclass{amsart}
+\usepackage{amssymb}
+\usepackage{fancyhdr}
+\usepackage{bbm}
+\usepackage{enumerate}
+\usepackage{graphicx}
+\usepackage{tikz}
+\pagestyle{fancy}
+\allowdisplaybreaks
+
+
+%% your macros -->
+\newcommand{\nn}{\mathbb N}    %% naturals
+\newcommand{\zz}{\mathbb Z}    %%integers
+\newcommand{\rr}{\mathbb R}    %% real numbers
+\newcommand{\cc}{\mathbb C}    %% complex numbers
+\newcommand{\ff}{\mathbb F}
+\newcommand{\qq}{\mathbb Q}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\limn}{\lim_{n \to \infty}} %%lim n to infty shorthand
+\newcommand{\va}{\mathbf{a}}
+\newcommand{\vb}{\mathbf{b}}
+\newcommand{\vc}{\mathbf{c}}
+\newcommand{\vx}{\mathbf{x}}
+\newcommand{\vy}{\mathbf{y}}
+\newcommand{\vv}{\mathbf{v}}
+\newcommand{\vw}{\mathbf{w}}
+\newcommand{\vu}{\mathbf{u}}
+\DeclareMathOperator{\ee}{\mathbb E}
+\DeclareMathOperator{\Var}{Var}  %% variance
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Cov}{Cov}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{exercise}{Exercise}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+
+
+\begin{document}
+\title{Backwards SDEs}
+\author{Andrew Lys}
+\email{alys@ncsu.edu}
+
+\date{}
+
+\dedicatory{}
+\begin{abstract}
+BSDEs    
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\section{Martingale Representation Theorem}
+An example of a simple BSDE is in the form of the martingale representation theorem. The technique for solving it is very similar to how we solve backwards PDEs. 
+\begin{theorem}
+    Let $\xi$ be a $\cF_T^B$-measurable random variable with finite second moment. Then there exists a unique adapted process $\sigma \in L^2(\ff^B, \rr^d)$ such that 
+    \begin{equation}
+        \xi = \ee \xi + \int_0^T \sigma_t \cdot \mathrm{d}B_t
+    \end{equation}
+\end{theorem}
+This is exactly a backwards SDE. The proof will follow in 5 parts, of which we will only prove the first step, since the rest are basic approximations. 
+\begin{proof}
+    \begin{enumerate}[i)]
+        \item Suppose $\xi = g(B_T)$ for $g \in C^2_b$.
+        \item Suppose $g$ is borel measurable and bounded and that $\xi = g(B_T)$.
+        \item Suppose $g$ is borel measurable and bounded and there exist $0 \le t_1 < \ldots < t_n \le T$ such that $\xi = g(B_{t_1}, \ldots, B_{t_n})$.
+        \item Suppose $\xi$ is essentially bounded and $\cF_T^B$-measurable.
+        \item Suppose $\xi$ is $\cF_T^B$-measurable with finite second moment.
+    \end{enumerate}
+    We will prove part (i). Recall the semigroup operator corresponding to Brownian motion defined by
+    \begin{equation}
+        (S_t f)(x) = \ee_x f(B_t)
+    \end{equation}
+    We are looking for a process $M_t$ such that $M_T = \xi$ and $\mathrm{d}M_t = \sigma_t \mathrm{d}B_t$. A very place to start looking for $M_t$ is, as we are used to doing with backwards PDEs, is to let $u$ be given by
+    \begin{equation}
+        u(t, x) = (S_{T-t} g)(x)
+    \end{equation}
+    Note that $u$ satisfies the backwards heat equation. By Kolmogorov's backwards equation, we have that
+    \begin{align*}
+        \partial_t u &= - \partial_s S_{s} g |_{s = T-t} = - \frac{1}{2} \Delta_x S_{T-t} g \\
+        &= - \frac{1}{2} \Delta_x u
+    \end{align*}
+    Plugging in $t = T$ gives us:
+    \[
+    u(T, x) = g(x)
+    \]
+    Which, when combined with $x = B_T$ gives us 
+    \[
+    u(T, B_T) = g(B_T) = \xi
+    \]
+    Naturally, we define $M_t = u(t, B_t)$. Applying It\^o's formula to $M_t$ gives us
+    \begin{align*}
+        \mathrm{d} M_t &= \partial_t u \mathrm{d} t + \nabla_x u \cdot \mathrm{d}B_t + \frac{1}{2} \Delta_x u \mathrm{d}t \\
+        &= \nabla_x u \cdot \mathrm{d}B_t
+    \end{align*}
+    Which gives us $\sigma$ for free!
+    \begin{equation}
+        \sigma_t = \nabla_x u(t, B_t) = \nabla_x \ee_x (g(B_{T-t})) |_{x = B_t}
+    \end{equation}
+    Since $g \in C^2_b$, we have that $\sigma$ is adapted and in $L^2(\ff^B, \rr^d)$. This completes part (i).
+    The rest of the parts follow from uninteresting but basic approximation arguments.
+\end{proof}
+\begin{remark}
+    This $\sigma_t$ that we found has an important interpretation in mathematical finance. If $M_t$ is the value of a contingent claim at time $t$, then $\sigma_t = \nabla_x M_t$ is the amount of each asset we need to hold at time $t$ in order to perfectly hedge the claim.
+\end{remark}
+We have the following simple corollary which is the more commonly seen version of the martingale representation theorem.
+\begin{corollary}
+    Let $M_t$ be a martingale with respect to $\ff^B$ with finite second moment. Then, there exists a unique $\ff^B$-adapted process $\sigma$ with finite second moment such that
+    \begin{equation}
+        M_t = \ee M_0 + \int_0^t \sigma_s \cdot \mathrm{d}B_s
+    \end{equation}
+\end{corollary}
+\begin{proof}
+    By Theorem 1, we get $\sigma$ such that 
+    \[
+    M_T = \ee M_T + \int_0^T \sigma_s \cdot \mathrm{d}B_s
+    \]
+    Then, let 
+    \[
+    \tilde{M}_t := \ee M_T + \int_0^t \sigma_s \cdot \mathrm{d}B_s
+    \]
+    Then by the properties of the It\^o integral, $\tilde{M}_t$ is a martingale with respect to $\ff^B$ with finite second moment. 
+    Then we have
+    \[
+    M_t = \ee[M_T | \cF_t^B] = \ee[\tilde{M}_T| \cF_t^B] = \tilde{M}_t
+    \]
+    giving us $M_0 = \tilde{M}_0 = \ee M_T$ and completing the proof.
+\end{proof}
+
+\section{Backward Stochastic Differential Equations}
+
+The introduction of BSDEs is conceptually very similar to the introduction of SDEs. 
+It is very easy to solve a linear SDE with just stochastic integration. 
+This is essentially the role the Martingale Representation Theorem plays for BSDEs. 
+However, when we introduce a non-linear term, we require the concept of an It\^o process to solve our problem. 
+Similarly, BSDEs deal with the non-linear case. 
+
+For an example of the Martingale Representation Theorem as a BSDE, we have the following example.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+
+\end{document}
